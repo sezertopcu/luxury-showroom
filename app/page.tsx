@@ -16,6 +16,7 @@ import {
   Eye,
 } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "../lib/supabase";
 
@@ -94,7 +95,16 @@ export default function Page() {
       <header className="fixed left-0 top-0 z-50 w-full border-b border-white/10 bg-[#0b111b]/88 text-white backdrop-blur-2xl">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-4 lg:px-10">
           <a href="#home" className="flex items-center gap-3" onClick={() => setMenuOpen(false)}>
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#d7a84f] text-xl font-black text-[#0b111b] shadow-lg shadow-black/20">L</div>
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[#d7a84f] shadow-lg shadow-black/20">
+              <Image
+                src="/luxury-car-logo.png"
+                alt="Luxury Logo"
+                width={128}
+                height={128}
+                priority
+                className="h-[56px] w-[56px] max-w-none object-cover"
+              />
+            </div>
             <div className="leading-none"><div className="text-xl font-black tracking-wide text-white">LUXURY</div><div className="mt-1 text-[11px] font-bold tracking-[0.28em] text-[#d7a84f]">CAR RENTAL</div></div>
           </a>
           <nav className="hidden items-center gap-9 text-sm font-semibold text-white/70 lg:flex">
